@@ -1,4 +1,4 @@
-# Versions below reproduce metrics.json exactly (checked on Python 3.11+).
+# Versions below reproduce metrics.json exactly (verified on Python 3.13).
 # Newer scikit-learn/pandas give different Random Forest results on the same data.
 numpy==1.26.4
 pandas==2.2.3
