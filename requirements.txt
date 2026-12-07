@@ -1,7 +1,9 @@
-pandas
-numpy
-scikit-learn
+# Versions below reproduce metrics.json exactly (checked on Python 3.11+).
+# Newer scikit-learn/pandas give different Random Forest results on the same data.
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
 matplotlib
 joblib
-shap
+shap==0.46.0
 streamlit
