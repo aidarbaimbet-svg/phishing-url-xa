@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# large datasets are not stored here (see data/DATA.md)
+Dataset.csv
+combined.csv
+*.heapsnapshot

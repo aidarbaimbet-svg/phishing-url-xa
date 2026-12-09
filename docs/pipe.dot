@@ -1,0 +1,19 @@
+digraph P {
+  rankdir=LR; nodesep=0.3; ranksep=0.35;
+  node [fontname="Inter", fontsize=13, shape=box, style="rounded,filled", fillcolor="#F4F6FB", color="#94A3B8", margin="0.16,0.10"];
+  edge [color="#475569", fontname="Inter", fontsize=11];
+  a [label="URL-Phish sample\n11,990 URLs", fillcolor="#E0E7FF"];
+  b [label="Own set\n5,000 URLs\n(2,500 + 2,500)", fillcolor="#E0E7FF"];
+  c [label="Combined\n16,990 URLs"];
+  d [label="Remove duplicates\nand http(s) scheme"];
+  e [label="Split by domain\n80% / 20%"];
+  tr [label="Train\n13,829", fillcolor="#DCFCE7"];
+  te [label="Test\n3,161", fillcolor="#FEF3C7"];
+  g [label="26 features\n(features.py)"];
+  h [label="Tuning: RandomizedSearchCV,\nGroupKFold (3), criterion F1"];
+  i [label="3 models:\nRF, XGBoost, LightGBM"];
+  j [label="Metrics, ROC,\nconfusion matrices"];
+  k [label="Cross-source test\nURL-Phish <-> own"];
+  l [label="SHAP:\nglobal and per URL"];
+  a -> c; b -> c; c -> d -> e; e -> tr; e -> te; tr -> g; g -> h -> i; i -> j; te -> j [style=dashed]; i -> k; i -> l;
+}

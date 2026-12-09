@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant UI as Streamlit UI (app.py)
+  participant F as Feature extractor (features.py)
+  participant M as Model (model.joblib)
+  participant S as SHAP TreeExplainer
+  U->>UI: enter a URL
+  UI->>F: parse the address string (site is not opened)
+  F-->>UI: 26 features
+  UI->>M: predict_proba(features)
+  M-->>UI: probability of phishing
+  UI->>S: explain this prediction
+  S-->>UI: SHAP value of each feature
+  UI-->>U: verdict, probability, SHAP chart, feature table
