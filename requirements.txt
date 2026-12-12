@@ -6,6 +6,5 @@ lightgbm
 matplotlib
 joblib
 shap
-streamlit
 requests
 beautifulsoup4
