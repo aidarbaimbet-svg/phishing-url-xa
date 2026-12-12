@@ -3,18 +3,18 @@ digraph G {
   node [fontname="Inter", fontsize=14, shape=box, style="rounded,filled", fillcolor="#F4F6FB", color="#94A3B8", margin="0.18,0.09", width=3.2];
   edge [fontname="Inter", fontsize=12, color="#475569"];
   subgraph cluster_off { label="Offline: data and training"; labeljust=l; fontsize=16; fontname="Inter"; color="#2563EB"; style="rounded"; penwidth=1.8;
-    s [label="Sources\nURL-Phish (2025): 11,990 URLs\nOwn set (8 Dec 2026): 5,000 URLs", fillcolor="#E0E7FF"];
+    s [label="Sources\nURL-Phish (2025): 11,990 URLs\nTeam-collected set (8 Dec 2026): 5,000 URLs", fillcolor="#E0E7FF"];
     bc [label="build_combined.py\nclean, deduplicate, remove scheme"];
     f1 [label="features.py: 26 URL features"];
     tr [label="train_models.py\nRF, XGBoost, LightGBM\ntuning, metrics, cross-source test"];
     art [label="results/: model.joblib,\nbackground_sample.csv,\nmetrics, plots", shape=cylinder, fillcolor="#DCFCE7"];
     s -> bc -> f1 -> tr -> art;
   }
-  subgraph cluster_on { label="Online: web prototype (app.py)"; labeljust=l; fontsize=16; fontname="Inter"; color="#DC2626"; style="rounded"; penwidth=1.8;
-    ui [label="Web interface (Streamlit)\nuser enters a URL", fillcolor="#FEF3C7"];
+  subgraph cluster_on { label="Online: web prototype"; labeljust=l; fontsize=16; fontname="Inter"; color="#DC2626"; style="rounded"; penwidth=1.8;
+    ui [label="Web interface\nuser enters a URL", fillcolor="#FEF3C7"];
     pa [label="URL parsing module\nscheme, host, path, query"];
     fe [label="Feature extraction\nthe same 26 features as in training"];
-    m  [label="Saved model\n(loaded from model.joblib)"];
+    m  [label="Saved model\n(from the offline stage)"];
     pr [label="Prediction\nphishing probability"];
     sh [label="SHAP module\nexplains the decision for this URL"];
     o  [label="Interface shows the result:\nverdict, probability, SHAP chart", fillcolor="#FEF3C7"];
